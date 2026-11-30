@@ -21,7 +21,26 @@ def my_gauss(A, b):
         f = M[:, i].copy()
         f[i] = 0                                     
         M -= f[:, None] * M[i]                       
-    return M[:, N]      
+    return M[:, N]     
+
+def my_jacobi(A, b, tol=1e-10, max_iter=500):
+    A = np.asarray(A, float)  #Pasar a float por las divisiones
+    b = np.asarray(b, float)  
+    D = np.diag(A)
+    R = A - np.diagflat(D)
+    x = np.zeros_like(b)
+    with np.errstate(all="ignore"):   #Por si hay alguna indeterminacion que las evite y en physics permutamos las filas o columnas para que de bien la solucion
+        for k in range(1, max_iter + 1):   #Este bucle controla las iteraciones del algoritmo, asi que sí vale
+            xn = (b - R @ x) / D
+            err = np.linalg.norm(xn - x)
+            x = xn
+            if not np.isfinite(err) or err > 1e100:
+                return x, k, False
+            if err < tol:
+                return x, k, True
+    return x, max_iter, False   #guarda es resultado, las iteraciones que hace y si converge o no
+
+
 
 
 
