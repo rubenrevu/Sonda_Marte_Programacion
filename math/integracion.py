@@ -3,7 +3,7 @@ import numpy as np
 #Por trapecios
 
 def my_trapecio (f,a,b): #De datos requiere una funcion, un inicio y un final (es uno definido)
-    n = round((b-a)/dx) #Numero de trapecios PREGUNTAR INTERVALO EN CLASE e^(-15) es contraproducente segun claude, dx puesto de manera temporal
+    n = round((b-a)/dx) #Numero de trapecios PREGUNTAR INTERVALO EN CLASE e^(-15)?? , dx puesto de manera temporal
     if n < 1:
         raise ValueError("El intervlo para integrar es mas pequeño que el ancho de nuestro trapecio") 
     #Sacamos los puntos en el eje x para cada trapecio
