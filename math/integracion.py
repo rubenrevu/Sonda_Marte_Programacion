@@ -10,7 +10,8 @@ def my_trapecio (f,a,b): #De datos requiere una funcion, un inicio y un final (e
     x = a + dx * np.arange(n+1) #CAMBIAR dx 
     y = f(x) #Sacams la altura de cada trapecio
     #Aplicamos la formula
-    return (dx / 2) * (y[0] + 2 * np.sum(y[1:-1]) + y[-1])  #CAMBIAR dx
+    resultado = (dx / 2) * (y[0] + 2 * np.sum(y[1:-1]) + y[-1])  #CAMBIAR dx
+    return resultado
 
 
 #Por simpson
@@ -20,4 +21,5 @@ def my_simpson (f,a,b): #Mismos datos, funcion, inicio y final
     x = a + dx * np.arange(n+1) #CAMBIAR dx
     ##Ahi arriba estan puestos n e intervalos aleatorios, no estan relacionados (se relacionan con el espacio de a,b) ni cumplen, REVISAR
     y = f(x)
-    return (dx/ 3) * (y[0] + 4 * np.sum(y[1:-1:2]) + 2 * np.sum(y[2:-1:2]) + y[-1])
+    resultado = (dx/ 3) * (y[0] + 4 * np.sum(y[1:-1:2]) + 2 * np.sum(y[2:-1:2]) + y[-1])
+    return resultado
