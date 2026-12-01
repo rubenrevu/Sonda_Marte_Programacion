@@ -40,6 +40,31 @@ def my_jacobi(A, b, tol=1e-10, max_iter=500):
                 return x, k, True
     return x, max_iter, False   #guarda es resultado, las iteraciones que hace y si converge o no
 
+def my_gauss_seidel(A, b, tol=1e-10, max_iter=500):
+    A = np.asarray(A, float)
+    b = np.asarray(b, float)
+    N = len(b)
+    x = np.zeros(N)
+    with np.errstate(all="ignore"):   #Si hay alguna indeterminacion, la ignora (Lo solucionamos con la permutación en physics)
+        for k in range(1, max_iter + 1):
+            x_old = x.copy()
+            for i in range(N):   #Bucle matemáticamente necesario por la dependencia secuencial
+                x[i] = (b[i] - A[i, :i] @ x[:i] - A[i, i + 1:] @ x[i + 1:]) / A[i, i]
+            err = np.linalg.norm(x - x_old)
+            if not np.isfinite(err) or err > 1e100:
+                return x, k, False
+            if err < tol:
+                return x, k, True
+    return x, max_iter, False   #como gauss, guarda el resultado, las iteraciones que hace y si converge o no con un booleano
+
+#Gauss de numpy
+def np_solve(A, b):
+    return np.linalg.solve(A, b)
+
+def funcion_lu(A, b):
+    lu, piv = lu_factor(A)
+    return lu_solve((lu, piv), b)
+
 
 
 
