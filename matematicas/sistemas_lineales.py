@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.linalg import lu_factor, lu_solve
 
 def my_gauss(A, b):
     A = np.array(A, dtype=float)
@@ -64,8 +65,3 @@ def np_solve(A, b):
 def funcion_lu(A, b):
     lu, piv = lu_factor(A)
     return lu_solve((lu, piv), b)
-
-
-
-
-

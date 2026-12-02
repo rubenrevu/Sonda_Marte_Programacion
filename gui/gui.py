@@ -1,6 +1,7 @@
-
+import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
+from physics.ecuacion_no_lineal_instante_critico import resolver_instante_critico, funcion_velocidad
 
 #estas funciones las rellenamos nosotros cuando tengamos los calculos hechos, esto es como una plantilla
 def graficar_1(ax):
@@ -22,10 +23,40 @@ def graficar_4(ax):
 def graficar_5(ax):
     pass
 
-
 def graficar_6(ax, v_objetivo):
-    # v_objetivo [m/s] es el valor actual del slider (300 a 1000)
-    pass
+  t_crit = resolver_instante_critico(v_objetivo)
+  t = np.linspace(0, 100, 200)
+  v_t = funcion_velocidad(t)
+
+  # 2. Dibujamos la curva v(t) y la línea horizontal de v_objetivo
+  ax.plot(t, v_t, label="Velocidad $v(t)$", color="steelblue", linewidth=2)
+  ax.axhline(
+      v_objetivo,
+      color="gray",
+      linestyle="--",
+      label=f"$v_{{objetivo}} = {v_objetivo}$ m/s",
+  )
+
+  # 3. Marcamos el punto exacto de la solución (t_crit, v_objetivo)
+  ax.plot(t_crit, v_objetivo, "ro", markersize=8)
+  ax.axvline(t_crit, color="red", linestyle=":", alpha=0.7)
+
+  # 4. Añadimos una etiqueta/caja dentro de la propia gráfica con el resultado numérico
+  ax.annotate(
+      f"t_crit = {t_crit:.2f} s",
+      xy=(t_crit, v_objetivo),
+      xytext=(15, -20),
+      textcoords="offset points",
+      bbox=dict(boxstyle="round,pad=0.4", fc="lightyellow", ec="red", lw=1),
+      arrowprops=dict(arrowstyle="->", color="red"),
+  )
+
+  ax.set_title("6. Instante crítico del vuelo ")
+  ax.set_xlabel("Tiempo [s]")
+  ax.set_ylabel("Velocidad [m/s]")
+  ax.grid(True, alpha=0.3)
+  ax.legend(loc="upper left")
+
 
 
 FUNCIONES = [
