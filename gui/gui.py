@@ -48,7 +48,7 @@ def graficar_6(ax, v_objetivo):
 
   # 4. Añadimos una etiqueta/caja dentro de la propia gráfica con el resultado numérico
   ax.annotate(
-      f"t_crit = {t_crit:.2f} s",
+      f"t_crit = {t_crit:.2f} s", #El .2f es que se coja 2 decimales
       xy=(t_crit, v_objetivo),
       xytext=(15, -20),
       textcoords="offset points",
