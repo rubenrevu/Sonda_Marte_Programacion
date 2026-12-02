@@ -3,10 +3,11 @@ import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
 from physics.instante_critico import resolver_instante_critico, funcion_velocidad
 # from physics.aceleracion_estructural import 
-# from physics.sensor_presion import
+from physics.sensor_presion import calibracion_sensor
 # from physics.densidad_atmosferica import
 from physics.balance_masas import resolver_balance_masas
 # from physics.integracion_reconstruccion_trayectoria import
+from physics.datos import P_sensor, V_sensor
 
 def graficar_1(ax): #Balance Masas
     masas = resolver_balance_masas()["x"]
@@ -73,8 +74,27 @@ def graficar_1(ax): #Balance Masas
 # plt.show()
 
 
-def graficar_2(ax):
-    pass
+def graficar_2(ax):  # Calibración del sensor de presión dinámica
+    pendiente, ordenada = calibracion_sensor(V_sensor, P_sensor)
+
+    v_linea = np.linspace(V_sensor.min(), V_sensor.max(), 100)
+    p_linea = pendiente * v_linea + ordenada
+
+    ax.scatter(V_sensor, P_sensor, color="steelblue", s=45, label="Datos de calibración")
+    ax.plot(
+        v_linea,
+        p_linea,
+        color="crimson",
+        linewidth=2,
+        label=f"$P(V) = {pendiente:.2f}V + {ordenada:.2f}$",
+    )
+
+    ax.set_title("2. Calibración del sensor de presión dinámica")
+    ax.set_xlabel("Voltaje [V]")
+    ax.set_ylabel("Presión [kPa]")
+    ax.grid(True, alpha=0.3)
+    ax.legend(loc="upper left")
+
 
 
 def graficar_3(ax):
@@ -129,7 +149,8 @@ FUNCIONES = [
     graficar_2,
     graficar_3,
     graficar_4,
-    graficar_5
+    graficar_5,
+    graficar_6
 ]
 
 ETIQUETAS = [
