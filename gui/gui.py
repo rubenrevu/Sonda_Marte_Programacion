@@ -5,13 +5,21 @@ from physics.ecuacion_no_lineal_instante_critico import resolver_instante_critic
 # from physics.derivacion_aceleracion_estructural import 
 # from physics.regresion_lineal import
 # from physics.interpolacion_densidad_atmosferica import
-# from physics.sistema_lineal_ecuaciones import
+from physics.sistema_lineal_ecuaciones import resolver_balance_masas
 # from physics.integracion_reconstruccion_trayectoria import
 
-#estas funciones las rellenamos nosotros cuando tengamos los calculos hechos, esto es como una plantilla
-def graficar_1(ax):
-    pass
-
+def graficar_1(ax): #Balance Masas
+    masas = resolver_balance_masas()["x"]
+    
+    etiquetas = ["Propelente $m_1$", "Propelente $m_2$", "Propelente $m_3$"]
+    colores = ["steelblue", "darkorange", "seagreen"]
+    
+    barras = ax.bar(etiquetas, masas, color=colores, edgecolor="black", alpha=0.85, width=0.45)
+    ax.bar_label(barras, fmt="%.1f kg", padding=4, fontweight="bold", fontsize=10) #Etiquetas barras
+    ax.set_title("1. Balance de masas de propelente")
+    ax.set_ylabel("Masa [kg]")
+    ax.set_ylim(0, max(masas) * 1.2) #Un poco de margen 
+    ax.grid(True, axis="y", alpha=0.3)
 
 def graficar_2(ax):
     pass
@@ -28,12 +36,12 @@ def graficar_4(ax):
 def graficar_5(ax):
     pass
 
-def graficar_6(ax, v_objetivo):
+def graficar_6(ax, v_objetivo): #Instante critico
   t_crit = resolver_instante_critico(v_objetivo)
   t = np.linspace(0, 100, 200)
   v_t = funcion_velocidad(t)
 
-  # 2. Dibujamos la curva v(t) y la línea horizontal de v_objetivo
+  #Dibujamos la grafica de la velocidad
   ax.plot(t, v_t, label="Velocidad $v(t)$", color="steelblue", linewidth=2)
   ax.axhline(
       v_objetivo,
@@ -42,11 +50,11 @@ def graficar_6(ax, v_objetivo):
       label=f"$v_{{objetivo}} = {v_objetivo}$ m/s",
   )
 
-  # 3. Marcamos el punto exacto de la solución (t_crit, v_objetivo)
+  #Marcamos el punto exacto de la solución (t_crit, v_objetivo)
   ax.plot(t_crit, v_objetivo, "ro", markersize=8)
   ax.axvline(t_crit, color="red", linestyle=":", alpha=0.7)
 
-  # 4. Añadimos una etiqueta/caja dentro de la propia gráfica con el resultado numérico
+  #Etiqueta con el resultado
   ax.annotate(
       f"t_crit = {t_crit:.2f} s", #El .2f es que se coja 2 decimales
       xy=(t_crit, v_objetivo),
@@ -73,12 +81,12 @@ FUNCIONES = [
 ]
 
 ETIQUETAS = [
-    "1. Balance de masas de propelente\n Sistema Lineal",
-    "2. Calibracion del sensor de presion dinamica\n Regresion Lineal",
-    "3. Reconstruccion de la trayectoria\n Integracion Numerica",
-    "4. Estimacion de la densidad atmosferica\n Interpolacion Numerica",
-    "5. Calculo de aceleracion estructural\n Derivacion Numerica",
-    "6. Instante critico del vuelo\n Ecuacion no Lineal"
+    "1. Balance de masas \n de propelente",
+    "2. Calibracion del sensor \n de presion dinamica",
+    "3. Reconstruccion de \n la trayectoria",
+    "4. Estimacion de la \n densidad atmosferica",
+    "5. Calculo de  \n aceleracion estructural",
+    "6. Instante critico \n del vuelo"
 ]
 
 
@@ -123,5 +131,5 @@ def actualizar(_=None):
 
 radio.on_clicked(actualizar)
 slider.on_changed(actualizar)
-
+actualizar([ETIQUETAS[0]]) #Para arreglar lo de que no sale a la primera
 plt.show()
