@@ -1,11 +1,11 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
-from physics.ecuacion_no_lineal_instante_critico import resolver_instante_critico, funcion_velocidad
-# from physics.derivacion_aceleracion_estructural import 
-# from physics.regresion_lineal import
-# from physics.interpolacion_densidad_atmosferica import
-from physics.sistema_lineal_ecuaciones import resolver_balance_masas
+from physics.instante_critico import resolver_instante_critico, funcion_velocidad
+# from physics.aceleracion_estructural import 
+# from physics.sensor_presion import
+# from physics.densidad_atmosferica import
+from physics.balance_masas import resolver_balance_masas
 # from physics.integracion_reconstruccion_trayectoria import
 
 def graficar_1(ax): #Balance Masas
