@@ -2,6 +2,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
 from physics.ecuacion_no_lineal_instante_critico import resolver_instante_critico, funcion_velocidad
+# from physics.derivacion_aceleracion_estructural import 
+# from physics.regresion_lineal import
+# from physics.interpolacion_densidad_atmosferica import
+# from physics.sistema_lineal_ecuaciones import
+# from physics.integracion_reconstruccion_trayectoria import
 
 #estas funciones las rellenamos nosotros cuando tengamos los calculos hechos, esto es como una plantilla
 def graficar_1(ax):
