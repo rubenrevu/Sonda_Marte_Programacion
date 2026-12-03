@@ -6,8 +6,8 @@ from physics.instante_critico import resolver_instante_critico, funcion_velocida
 from physics.sensor_presion import calibracion_sensor
 # from physics.densidad_atmosferica import
 from physics.balance_masas import resolver_balance_masas
-# from physics.integracion_reconstruccion_trayectoria import
-from physics.datos import P_sensor, V_sensor
+from physics.trayectoria import calcular_altura
+from physics.datos import P_sensor, V_sensor, t_vuelo, v_vuelo
 
 def graficar_1(ax): #Balance Masas
     masas = resolver_balance_masas()["x"]
@@ -21,57 +21,6 @@ def graficar_1(ax): #Balance Masas
     ax.set_ylabel("Masa [kg]")
     ax.set_ylim(0, max(masas) * 1.2) #Un poco de margen 
     ax.grid(True, axis="y", alpha=0.3)
-
-
-#import physics.sistema_lineal_ecuaciones as fis_lineal
-# datos_ap1 = fis_lineal.resolver_balance_masas()
-
-
-# def graficar_1(ax, datos):
-#   ax.clear()
-#   masas_t = datos["masas_kg"] / 1000.0
-#   etiquetas = ["m1", "m2", "m3"]
-#   colores = ["#4C72B0", "#55A868", "#C44E52"]
-
-#   barras = ax.bar(etiquetas, masas_t, color=colores, width=0.8)
-#   for barra, val in zip(barras, masas_t):
-#     ax.text(
-#         barra.get_x() + barra.get_width() / 2.0,
-#         val + 0.25,
-#         f"{val:.2f} t",
-#         ha="center",
-#         va="bottom",
-#         fontsize=10,
-#     )
-
-#   ax.set_title("1. Balance de masas de propergol", fontsize=13, pad=10)
-#   ax.set_ylabel("Masa de propergol [t]", fontsize=10.5)
-#   ax.set_ylim(0, max(masas_t) * 1.06)
-#   ax.set_yticks([0, 5, 10, 15, 20])
-
-#   ax.text(
-#       0.0,
-#       -0.13,
-#       datos["texto_info"],
-#       transform=ax.transAxes,
-#       fontsize=9.2,
-#       va="top",
-#       ha="left",
-#       linespacing=1.35,
-#       wrap=True,
-#       bbox=dict(
-#           boxstyle="round,pad=0.5",
-#           facecolor="#F0F0F0",
-#           edgecolor="#888888",
-#           linewidth=1.0,
-#       ),
-#   )
-# # --- Configuración de la ventana (sin menú lateral) ---
-# fig, ax = plt.subplots(figsize=(10, 8))
-# plt.subplots_adjust(left=0.08, right=0.96, top=0.92, bottom=0.33)
-
-# graficar_apartado_1(ax, datos_ap1)
-# plt.show()
 
 
 def graficar_2(ax):  # Calibración del sensor de presión dinámica
@@ -97,8 +46,24 @@ def graficar_2(ax):  # Calibración del sensor de presión dinámica
 
 
 
-def graficar_3(ax):
-    pass
+def graficar_3(ax):  # Reconstrucción de la trayectoria
+    altura = calcular_altura(t_vuelo)
+
+    ax.plot(t_vuelo, altura, color="steelblue", linewidth=2, label="Altitud $h(t)$")
+    ax.plot(t_vuelo[-1], altura[-1], "ro")
+    ax.annotate(
+        f"$h_{{max}} = {altura[-1]:.1f}$ m",
+        xy=(t_vuelo[-1], altura[-1]),
+        xytext=(-105, -20),
+        textcoords="offset points",
+        bbox=dict(boxstyle="round,pad=0.3", fc="lightyellow", ec="red"),
+    )
+
+    ax.set_title("3. Reconstrucción de la trayectoria")
+    ax.set_xlabel("Tiempo [s]")
+    ax.set_ylabel("Altitud [m]")
+    ax.grid(True, alpha=0.3)
+    ax.legend(loc="upper left")
 
 
 def graficar_4(ax):
@@ -164,7 +129,7 @@ ETIQUETAS = [
 
 
 
-fig = plt.figure(figsize=(12, 7))
+fig = plt.figure(figsize=(14, 8))
 
 ax_grafica = fig.add_axes([0.30, 0.20, 0.65, 0.70])
 ax_radio = fig.add_axes([0.03, 0.40, 0.18, 0.40])

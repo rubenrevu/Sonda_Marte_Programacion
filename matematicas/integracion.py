@@ -3,7 +3,7 @@ import numpy as np
 #Por trapecios
 
 def my_trapecio (f,a,b): #De datos requiere una funcion, un inicio y un final (es uno definido)
-    n = round((b-a)/1e-3) #Numero de trapecios PREGUNTAR INTERVALO EN CLASE e^(-15)?? , dx puesto de manera temporal
+    n = round((b-a)/1e-3) 
     if n < 1:
         raise ValueError("El intervlo para integrar es mas pequeño que el ancho de nuestro trapecio") 
     h = (b - a) / n
@@ -18,9 +18,15 @@ def my_trapecio (f,a,b): #De datos requiere una funcion, un inicio y un final (e
 #Por simpson
 
 def my_simpson (f,a,b): #Mismos datos, funcion, inicio y final
-    n = nodos #PREGUNTAR EN CLASE, EL NUMERO DE NODOS DEBE SER IMPAR 
-    x = a + dx * np.arange(n+1) #CAMBIAR dx
-    ##Ahi arriba estan puestos n e intervalos aleatorios, no estan relacionados (se relacionan con el espacio de a,b) ni cumplen, REVISAR
+    n = round ((b-a)/1e-3) #Con el mismo numero de intervalos será más preciso
+    if n<2:
+        n=2
+    if n%2 !=0:
+        n = n + 1
+    h = (b - a) / n
+    x = a + h * np.arange(n+1) 
     y = f(x)
-    resultado = (dx/ 3) * (y[0] + 4 * np.sum(y[1:-1:2]) + 2 * np.sum(y[2:-1:2]) + y[-1])
+    resultado = (h / 3) * (y[0] + 4 * np.sum(y[1:-1:2]) + 2 * np.sum(y[2:-1:2]) + y[-1])
     return resultado
+
+#Revisada, podriamos cambiar los intervalos

@@ -1,5 +1,4 @@
 import numpy as np
-from matematicas.integracion import integracion_trapecio
 
 def ajuste_minimos_cuadrados(x: np.ndarray, y: np.ndarray) -> tuple[float, float]: #Ajuste y=mx+b
     x = np.asarray(x, dtype=float)
