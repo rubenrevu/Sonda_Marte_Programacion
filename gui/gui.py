@@ -50,15 +50,7 @@ def graficar_3(ax):  # Reconstrucción de la trayectoria
     altura = calcular_altura(t_vuelo)
 
     ax.plot(t_vuelo, altura, color="steelblue", linewidth=2, label="Altitud $h(t)$")
-    ax.plot(t_vuelo[-1], altura[-1], "ro")
-    ax.annotate(
-        f"$h_{{max}} = {altura[-1]:.1f}$ m",
-        xy=(t_vuelo[-1], altura[-1]),
-        xytext=(-105, -20),
-        textcoords="offset points",
-        bbox=dict(boxstyle="round,pad=0.3", fc="lightyellow", ec="red"),
-    )
-
+    
     ax.set_title("3. Reconstrucción de la trayectoria")
     ax.set_xlabel("Tiempo [s]")
     ax.set_ylabel("Altitud [m]")
