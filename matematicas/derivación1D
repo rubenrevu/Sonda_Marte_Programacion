@@ -1,0 +1,73 @@
+def calcular_aceleracion(t, v):
+    """Aceleración axial a(t) = dv/dt por diferencias finitas.
+
+    - Puntos interiores (centrales, error O(dt^2)):
+          a_i = (v_{i+1} - v_{i-1}) / (t_{i+1} - t_{i-1})
+    - Extremos (orden 1): diferencia adelantada en i=0 y atrasada en i=N-1.
+
+    Orden de magnitud: el máximo teórico (pendiente del logístico en t=60 s)
+    es 2500*0.05/4 = 31.25 m/s^2, es decir ~3.2 g, típico de un lanzador.
+    """
+    a = np.empty_like(v, dtype=float)
+    a[1:-1] = (v[2:] - v[:-2]) / (t[2:] - t[:-2])   # centrales
+    a[0] = (v[1] - v[0]) / (t[1] - t[0])            # adelantada
+    a[-1] = (v[-1] - v[-2]) / (t[-1] - t[-2])       # atrasada
+    return a
+
+
+def aceleracion_analitica(t):
+    """Derivada exacta de v(t) para validar el resultado numérico.
+
+    Con v = 2500/(1+e^{-k(t-60)}) - 118 y k = 0.05:
+        dv/dt = 2500*k*e^{-k(t-60)} / (1+e^{-k(t-60)})^2
+    """
+    k = 0.05
+    e = np.exp(-k * (t - 60))
+    return 2500 * k * e / (1 + e) ** 2
+
+
+# ---------------------------------------------------------------------------
+# PROGRAMA DE PRUEBA
+# ---------------------------------------------------------------------------
+def main():
+    a = calcular_aceleracion(t_vuelo, v_vuelo)
+    a_exacta = aceleracion_analitica(t_vuelo)
+    error = np.abs(a - a_exacta)
+
+    i_max = np.argmax(a)
+    print(f"Aceleración máxima: {a[i_max]:.2f} m/s^2 ({a[i_max] / G0:.2f} g) "
+          f"en t = {t_vuelo[i_max]:.0f} s.")
+    print("Es el instante de máxima pendiente de la curva de velocidad; "
+          "las cargas estructurales sobre la carga de pago son máximas ahí.")
+    print(f"Aceleración inicial: {a[0]:.3f} m/s^2 y final: {a[-1]:.3f} m/s^2 "
+          "(el cohete casi no acelera al principio ni al final de la curva).")
+    print(f"Error máximo respecto a la derivada exacta: {error.max():.4f} m/s^2 "
+          f"(interior: {error[1:-1].max():.4f}, extremos: "
+          f"{max(error[0], error[-1]):.4f}).")
+    print("El error es mayor en los extremos porque allí se usa un esquema de "
+          "orden 1 en lugar del central de orden 2.")
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
+    ax1.plot(t_vuelo, a, label="Diferencias finitas")
+    ax1.plot(t_vuelo, a_exacta, "k--", lw=0.8, label="Derivada exacta")
+    ax1.plot(t_vuelo[i_max], a[i_max], "ro")
+    ax1.annotate(f"{a[i_max]:.2f} m/s$^2$ ({a[i_max] / G0:.2f} g)",
+                 (t_vuelo[i_max], a[i_max]), textcoords="offset points",
+                 xytext=(10, -15))
+    ax1.set_xlabel("t [s]")
+    ax1.set_ylabel("Aceleración [m/s$^2$]")
+    ax1.set_title("Aceleración axial")
+    ax1.grid(True)
+    ax1.legend()
+
+    ax2.semilogy(t_vuelo, error + 1e-16)
+    ax2.set_xlabel("t [s]")
+    ax2.set_ylabel("Error absoluto [m/s$^2$]")
+    ax2.set_title("Error frente a la derivada exacta")
+    ax2.grid(True)
+    plt.tight_layout()
+    plt.show()
+
+
+if __name__ == "__main__":
+    main()
