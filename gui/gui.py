@@ -60,7 +60,7 @@ def graficar_3(ax):  # Reconstrucción de la trayectoria
 
 def graficar_4(ax):
     """Vista Apartado 4: Interpolación 1D de densidad atmosférica ρ(t)."""
-    h = fis.calcular_altitud()
+    h = fis.calcular_altura(fis.t_vuelo)
     res = fis.apartado_4(h)
 
     t = res["t"]
