@@ -1,9 +1,17 @@
+from scipy.interpolate import lagrange
+
 def my_interp_linear(xp, x, y):
     """Interpolación lineal a trozos (satura en los extremos, como np.interp)."""
     xp = np.asarray(xp, float)
     i = np.clip(np.searchsorted(x, xp) - 1, 0, len(x) - 2)
     w = np.clip((xp - x[i]) / (x[i + 1] - x[i]), 0, 1)
     return y[i] * (1 - w) + y[i + 1] * w
+
+
+def _escala(xn, xp):
+    a, b = xn[0], xn[-1]
+    return (xn - a) / (b - a), (np.asarray(xp, float) - a) / (b - a)
+
 
 def my_vandermonde_interp(xn, yn, xp):
     """Polinomio interpolador resolviendo V c = y (nodos escalados a [0,1])."""
