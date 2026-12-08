@@ -164,30 +164,16 @@ slider.on_changed(actualizar)
 actualizar([ETIQUETAS[0]]) #Para arreglar lo de que no sale a la primera
 plt.show()
 
-def main():
-    a = calcular_aceleracion(t_vuelo, v_vuelo)
-    a_exacta = aceleracion_analitica(t_vuelo)
-    error = np.abs(a - a_exacta)
-
-    i_max = np.argmax(a)
-    print(f"Aceleración máxima: {a[i_max]:.2f} m/s^2 ({a[i_max] / G0:.2f} g) "
-          f"en t = {t_vuelo[i_max]:.0f} s.")
-    print("Es el instante de máxima pendiente de la curva de velocidad; "
-          "las cargas estructurales sobre la carga de pago son máximas ahí.")
-    print(f"Aceleración inicial: {a[0]:.3f} m/s^2 y final: {a[-1]:.3f} m/s^2 "
-          "(el cohete casi no acelera al principio ni al final de la curva).")
-    print(f"Error máximo respecto a la derivada exacta: {error.max():.4f} m/s^2 "
-          f"(interior: {error[1:-1].max():.4f}, extremos: "
-          f"{max(error[0], error[-1]):.4f}).")
-    print("El error es mayor en los extremos porque allí se usa un esquema de "
-          "orden 1 en lugar del central de orden 2.")
-
+def dibujar_aceleracion(t, a, a_exacta, error, i_max, g0):
+    """Dibuja a(t) frente a la derivada exacta, y el error absoluto."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
-    ax1.plot(t_vuelo, a, label="Diferencias finitas")
-    ax1.plot(t_vuelo, a_exacta, "k--", lw=0.8, label="Derivada exacta")
-    ax1.plot(t_vuelo[i_max], a[i_max], "ro")
-    ax1.annotate(f"{a[i_max]:.2f} m/s$^2$ ({a[i_max] / G0:.2f} g)",
-                 (t_vuelo[i_max], a[i_max]), textcoords="offset points",
+
+    # Aceleración numérica frente a exacta
+    ax1.plot(t, a, label="Diferencias finitas")
+    ax1.plot(t, a_exacta, "k--", lw=0.8, label="Derivada exacta")
+    ax1.plot(t[i_max], a[i_max], "ro")
+    ax1.annotate(f"{a[i_max]:.2f} m/s$^2$ ({a[i_max] / g0:.2f} g)",
+                 (t[i_max], a[i_max]), textcoords="offset points",
                  xytext=(10, -15))
     ax1.set_xlabel("t [s]")
     ax1.set_ylabel("Aceleración [m/s$^2$]")
@@ -195,14 +181,12 @@ def main():
     ax1.grid(True)
     ax1.legend()
 
-    ax2.semilogy(t_vuelo, error + 1e-16)
+    # Error absoluto (escala logarítmica)
+    ax2.semilogy(t, error + 1e-16)
     ax2.set_xlabel("t [s]")
     ax2.set_ylabel("Error absoluto [m/s$^2$]")
     ax2.set_title("Error frente a la derivada exacta")
     ax2.grid(True)
+
     plt.tight_layout()
     plt.show()
-
-
-if __name__ == "__main__":
-    main()
