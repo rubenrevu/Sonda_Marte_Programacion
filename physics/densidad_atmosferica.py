@@ -13,12 +13,4 @@ def apartado_4(h):
     iq = np.nanargmax(q)
     
     return {
-        "t": t,
-        "h": h,
-        "rho": rho,
-        "e_np": e_np,
-        "t_sal": t_sal,
-        "t_q": t[iq],
-        "q_max": q[iq],
-        "h_q": h[iq],
-    }
+        "t": t,"h": h, "rho": rho, "e_np": e_np, "t_sal": t_sal, "t_q": t[iq], "q_max": q[iq], "h_q": h[iq], }
