@@ -59,7 +59,40 @@ def graficar_3(ax):  # Reconstrucción de la trayectoria
 
 
 def graficar_4(ax):
-    pass
+    """Vista Apartado 4: Interpolación 1D de densidad atmosférica ρ(t)."""
+    h = fis.calcular_altitud()
+    res = fis.apartado_4(h)
+
+    t = res["t"]
+    rho = res["rho"]
+    t_sal = res["t_sal"]
+    t_q = res["t_q"]
+    q_max = res["q_max"]
+
+    # Curva principal: Densidad atmosférica ρ(t)
+    l1, = ax.plot(t, rho, color="#2ca02c", lw=2.2, label=r"Densidad $\rho(t)$ [kg/m³]")
+    ax.set_title("Apartado 4: Estimación de Densidad Atmosférica (Interpolación 1D)")
+    ax.set_xlabel("Tiempo de vuelo t [s]")
+    ax.set_ylabel(r"Densidad atmosférica $\rho$ [kg/m³]", color="#2ca02c")
+    ax.tick_params(axis="y", labelcolor="#2ca02c")
+    ax.grid(True, alpha=0.3)
+
+    # Marcar instante en que sale de la tabla (> 30 km)
+    lineas = [l1]
+    if t_sal is not None:
+        l_sal = ax.axvline(t_sal, color="#d62728", ls="--", lw=1.5,
+                           label=f"Fin tabla (h > 30 km) en t = {t_sal:.1f} s")
+        lineas.append(l_sal)
+
+    # Marcar instante de máxima presión dinámica (Max-Q)
+    idx_q = int(t_q)
+    p_maxq = ax.scatter([t_q], [rho[idx_q]], color="#ff7f0e", zorder=5, s=60,
+                        label=f"Max-Q ({q_max/1000:.1f} kPa) en t = {t_q:.1f} s")
+    lineas.append(p_maxq)
+
+    # Leyenda unificada
+    etiquetas = [l.get_label() for l in lineas]
+    ax.legend(lineas, etiquetas, loc="upper right", fontsize=8.5)
 
 
 def graficar_5(ax):
