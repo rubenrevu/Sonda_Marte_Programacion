@@ -4,7 +4,7 @@ from physics.datos import altitudes_tab, densidades_tab, t_vuelo
 from physics.trayectoria import v_vuelo
 
 
-def calcular_densidad_atmosferica(h):
+def calcular_densidad_atmosferica(h) -> dict:
     t = t_vuelo
     v = v_vuelo(t) if callable(v_vuelo) else v_vuelo
 

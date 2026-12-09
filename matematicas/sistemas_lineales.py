@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.linalg import lu_factor, lu_solve
 
-def my_gauss(A, b):
+def my_gauss(A: np.ndarray, b: np.ndarray) -> np.ndarray:
     A = np.array(A, dtype=float)
     b = np.array(b, dtype=float)
     N = len(b)

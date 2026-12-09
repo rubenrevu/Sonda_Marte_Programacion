@@ -1,6 +1,6 @@
 import numpy as np
 
-def my_trapecio (f,a,b): #De datos requiere una funcion, un inicio y un final (es uno definido)
+def my_trapecio (f, a, b): #Funcion, inicio y final 
     n = round((b-a)/1e-3) 
     if n < 1:
         raise ValueError("El intervlo para integrar es mas pequeño que el ancho de nuestro trapecio") 
@@ -15,7 +15,7 @@ def my_trapecio (f,a,b): #De datos requiere una funcion, un inicio y un final (e
 
 #Por simpson
 
-def my_simpson (f,a,b): #Mismos datos, funcion, inicio y final
+def my_simpson (f, a, b): # funcion, inicio y final
     n = round ((b-a)/1e-3) #Con el mismo numero de intervalos será más preciso
     if n<2:
         n=2

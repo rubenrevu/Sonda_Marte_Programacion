@@ -6,7 +6,7 @@ from .instante_critico import resolver_instante_critico
 from .sensor_presion import calibracion_sensor
 from .trayectoria import calcular_altura
 
-def ejecutar_calculos():
+def ejecutar_calculos() -> dict:
   pendiente, ordenada = calibracion_sensor(V_sensor, P_sensor)
   altura = calcular_altura(t_vuelo)
   densidad = calcular_densidad_atmosferica(altura)

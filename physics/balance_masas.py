@@ -1,7 +1,7 @@
 import numpy as np
 import matematicas.sistemas_lineales as mm #Fichero de este apartado en math 
 
-def resolver_balance_masas():   #Sistema de ecuaciones lineales
+def resolver_balance_masas() -> np.ndarray:   #Sistema de ecuaciones lineales
     A = np.array([[1, 1, 1], [1, 1, -1], [1, -2, 0]], float)
     b = np.array([50000, 15000, 0], float)
     x = mm.my_gauss(A, b)                          #my_gauss
