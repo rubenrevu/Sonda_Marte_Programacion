@@ -8,6 +8,6 @@
    
    Miguel Rocafort Arribas
    
-   Santiago Pleite
+   Santiago Pleite Cano
    
 Requirements: numpy, scipy, matplotlib
