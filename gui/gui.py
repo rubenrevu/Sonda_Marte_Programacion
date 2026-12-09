@@ -19,7 +19,7 @@ def iniciar_gui(datos):
     ax.set_ylabel("Masa [kg]")
     ax.set_ylim(0, max(masas) * 1.2)  # Un poco de margen
     ax.grid(True, axis="y", alpha=0.3)
-            texto = (
+    texto = (
         f"• Masa total: {sum(masas):.1f} kg ($m_1 + m_2 - m_3 = {masas[0] + masas[1] - masas[2]:.1f}$ kg)\n"
         f"• Interpretación: El reparto concentra mayor masa en los tanques\n"
         f"principales ($m_1, m_2$) para mantener el centro de gravedad adelantado."
@@ -30,7 +30,7 @@ def iniciar_gui(datos):
         fontsize=8.5,
         verticalalignment="top",
         horizontalalignment="right",
-        bbox=dict(boxstyle="round", facecolor="#f0f4f8", edgecolor="steelblue", alpha=0.92),
+        bbox=dict(boxstyle="round", facecolor="white", edgecolor="steelblue", alpha=0.92),
     )
 
 
@@ -60,7 +60,7 @@ def iniciar_gui(datos):
     ax.legend(loc="upper left")
     texto = (
         f"• Recta: P(V) = {pendiente:.2f}V + {ordenada:.2f}\n"
-        f"• Sensibilidad: {pendiente:.2f} kPa/V | Sesgo: {ordenada:.2f} kPa\n"
+        f"• Sensibilidad: {pendiente:.2f} kPa/V | Error: {ordenada:.2f} kPa\n"
         f"• Relación lineal precisa entre voltaje y presión dinámica."
     )
     ax.text(
@@ -94,7 +94,7 @@ def iniciar_gui(datos):
         fontsize=8.5,
         verticalalignment="bottom",
         horizontalalignment="right",
-        bbox=dict(boxstyle="round", facecolor="#f0f4f8", edgecolor="steelblue", alpha=0.92),
+        bbox=dict(boxstyle="round", facecolor="white", edgecolor="steelblue", alpha=0.92),
     )
 
 
@@ -118,6 +118,20 @@ def iniciar_gui(datos):
     ax.set_ylabel("Densidad [kg/m$^3$]")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper right")
+    texto = (
+        f"• Densidad inicial: {rho[0]:.3f} kg/m$^3$\n"
+        f"• Densidad final: {rho[-1]:.4f} kg/m$^3$\n"
+        f"• Interpretación: al ascender, la atmósfera se vuelve\n"
+        f"más tenue y disminuye la resistencia aerodinámica."
+    )
+    ax.text(
+        0.97, 0.06, texto,
+        transform=ax.transAxes,
+        fontsize=8.5,
+        verticalalignment="bottom",
+        horizontalalignment="right",
+        bbox=dict(boxstyle="round", facecolor="white", edgecolor="steelblue", alpha=0.92),
+    )
 
 
   def graficar_5(ax):  # Aceleración estructural
@@ -149,6 +163,20 @@ def iniciar_gui(datos):
     ax.set_ylabel("Aceleración [m/s$^2$]")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper left")
+    texto = (
+        f"• Máximo: {a[i_max]:.2f} m/s$^2$ = {a[i_max]/g0:.2f} g\n"
+        f"• Ocurre en t = {t[i_max]:.1f} s\n"
+        f"• Interpretación: indica el mayor aumento de carga axial;\n"
+        f"es el instante más exigente para la estructura."
+    )
+    ax.text(
+        0.97, 0.06, texto,
+        transform=ax.transAxes,
+        fontsize=8.5,
+        verticalalignment="bottom",
+        horizontalalignment="right",
+        bbox=dict(boxstyle="round", facecolor="white", edgecolor="steelblue", alpha=0.92),
+    )
 
 
   def graficar_6(ax, v_objetivo):  # Instante critico
@@ -183,6 +211,20 @@ def iniciar_gui(datos):
     ax.set_ylabel("Velocidad [m/s]")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper left")
+    texto = (
+        f"• Velocidad objetivo: {v_objetivo:.0f} m/s\n"
+        f"• Instante crítico: t = {t_crit:.2f} s\n"
+        f"• Interpretación: representa el momento del vuelo en que\n"
+        f"la sonda alcanza la velocidad establecida."
+    )
+    ax.text(
+        0.97, 0.06, texto,
+        transform=ax.transAxes,
+        fontsize=8.5,
+        verticalalignment="bottom",
+        horizontalalignment="right",
+        bbox=dict(boxstyle="round", facecolor="white", edgecolor="steelblue", alpha=0.92),
+    )
 
   OPCIONES = [
       ("1. Balance de masas \n de propelente", "1. Balance de masas de propelente", graficar_1),
