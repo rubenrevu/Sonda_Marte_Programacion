@@ -19,7 +19,7 @@ def iniciar_gui(datos):
     ax.set_ylabel("Masa [kg]")
     ax.set_ylim(0, max(masas) * 1.2)  # Un poco de margen
     ax.grid(True, axis="y", alpha=0.3)
-        texto = (
+            texto = (
         f"• Masa total: {sum(masas):.1f} kg ($m_1 + m_2 - m_3 = {masas[0] + masas[1] - masas[2]:.1f}$ kg)\n"
         f"• Interpretación: El reparto concentra mayor masa en los tanques\n"
         f"principales ($m_1, m_2$) para mantener el centro de gravedad adelantado."
