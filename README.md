@@ -8,4 +8,3 @@
    
    Santiago Pleite Cano
    
-Requirements: numpy, scipy, matplotlib
