@@ -10,3 +10,4 @@
    
    Santiago Pleite
    
+Requirements: numpy, scipy, matplotlib
