@@ -59,79 +59,60 @@ def iniciar_gui(datos):
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper left")
 
-  def graficar_4(ax):
-    """Vista Apartado 4: Interpolación 1D de densidad atmosférica ρ(t)."""
+  def graficar_4(ax):  # Estimación de densidad atmosférica
     res = datos["densidad"]
-
     t = res["t"]
     rho = res["rho"]
     t_sal = res["t_sal"]
-    t_q = res["t_q"]
-    q_max = res["q_max"]
 
-    # Curva principal: Densidad atmosférica ρ(t)
-    (l1,) = ax.plot(
-        t, rho, color="#2ca02c", lw=2.2, label=r"Densidad $\rho(t)$ [kg/m³]"
-    )
-    ax.set_title(
-        "Apartado 4: Estimación de Densidad Atmosférica (Interpolación 1D)"
-    )
-    ax.set_xlabel("Tiempo de vuelo t [s]")
-    ax.set_ylabel(r"Densidad atmosférica $\rho$ [kg/m³]", color="black")
-    ax.tick_params(axis="y", labelcolor="black")
-    ax.grid(True, alpha=0.3)
+    ax.plot(t, rho, color="steelblue", linewidth=2, label=r"Densidad $\rho(t)$")
 
-    # Marcar instante en que sale de la tabla (> 30 km)
-    lineas = [l1]
     if t_sal is not None:
-      l_sal = ax.axvline(
+      ax.axvline(
           t_sal,
-          color="#d62728",
-          ls="--",
-          lw=1.5,
-          label=f"Fin tabla (h > 30 km) en t = {t_sal:.1f} s",
+          color="crimson",
+          linestyle="--",
+          linewidth=1.5,
+          label=f"Fin tabla ($h > 30$ km): $t = {t_sal:.1f}$ s",
       )
-      lineas.append(l_sal)
 
-    # Marcar instante de máxima presión dinámica (Max-Q)
-    idx_q = res.get("idx_q", int(t_q))
-    p_maxq = ax.scatter(
-        [t_q],
-        [rho[idx_q]],
-        color="#ff7f0e",
-        zorder=5,
-        s=60,
-        label=f"Max-Q ({q_max/1000:.1f} kPa) en t = {t_q:.1f} s",
-    )
-    lineas.append(p_maxq)
+    ax.set_title("4. Estimación de densidad atmosférica")
+    ax.set_xlabel("Tiempo [s]")
+    ax.set_ylabel("Densidad [kg/m$^3$]")
+    ax.grid(True, alpha=0.3)
+    ax.legend(loc="upper right")
 
-    # Leyenda unificada
-    etiquetas = [l.get_label() for l in lineas]
-    ax.legend(lineas, etiquetas, loc="upper right", fontsize=8.5)
-
-  def graficar_5(ax):
+  def graficar_5(ax):  # Aceleración estructural
     res = datos["aceleracion"]
     t = res["t"]
     a = res["a"]
     a_exacta = res["a_exacta"]
-    error = res["error"]
     i_max = res["i_max"]
     g0 = res["g0"]
 
-    ax.plot(t, a, label="Diferencias finitas", color="steelblue")
-    ax.plot(t, a_exacta, "k--", linewidth=0.8, label="Derivada exacta")
-    ax.plot(t[i_max], a[i_max], "ro")
-    ax.annotate(
-        f"{a[i_max]:.2f} m/s$^2$ ({a[i_max] / g0:.2f} g)",
-        (t[i_max], a[i_max]),
-        textcoords="offset points",
-        xytext=(10, -15),
+    ax.plot(t, a, color="steelblue", linewidth=2, label="Diferencias finitas")
+    ax.plot(
+        t,
+        a_exacta,
+        color="black",
+        linestyle="--",
+        linewidth=1.2,
+        label="Derivada exacta",
     )
+    ax.plot(
+        t[i_max],
+        a[i_max],
+        "ro",
+        markersize=7,
+        label=f"Máx: {a[i_max]:.2f} m/s$^2$ ({a[i_max] / g0:.2f} g)",
+    )
+
     ax.set_title("5. Aceleración estructural")
     ax.set_xlabel("Tiempo [s]")
     ax.set_ylabel("Aceleración [m/s$^2$]")
-    ax.grid(True)
-    ax.legend()
+    ax.grid(True, alpha=0.3)
+    ax.legend(loc="upper left")
+
 
   def graficar_6(ax, v_objetivo):  # Instante critico
     t_crit = datos["resolver_instante_critico"](v_objetivo)
@@ -220,32 +201,3 @@ def iniciar_gui(datos):
   slider.on_changed(actualizar)
   actualizar([ETIQUETAS[0]])  # Para arreglar lo de que no sale a la primera
   plt.show()
-
-
-
-def dibujar_aceleracion(t, a, a_exacta, error, i_max, g0):
-    """Dibuja a(t) frente a la derivada exacta, y el error absoluto."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
-
-    # Aceleración numérica frente a exacta
-    ax1.plot(t, a, label="Diferencias finitas")
-    ax1.plot(t, a_exacta, "k--", lw=0.8, label="Derivada exacta")
-    ax1.plot(t[i_max], a[i_max], "ro")
-    ax1.annotate(f"{a[i_max]:.2f} m/s$^2$ ({a[i_max] / g0:.2f} g)",
-                 (t[i_max], a[i_max]), textcoords="offset points",
-                 xytext=(10, -15))
-    ax1.set_xlabel("t [s]")
-    ax1.set_ylabel("Aceleración [m/s$^2$]")
-    ax1.set_title("Aceleración axial")
-    ax1.grid(True)
-    ax1.legend()
-
-    # Error absoluto (escala logarítmica)
-    ax2.semilogy(t, error + 1e-16)
-    ax2.set_xlabel("t [s]")
-    ax2.set_ylabel("Error absoluto [m/s$^2$]")
-    ax2.set_title("Error frente a la derivada exacta")
-    ax2.grid(True)
-
-    plt.tight_layout()
-    plt.show()
