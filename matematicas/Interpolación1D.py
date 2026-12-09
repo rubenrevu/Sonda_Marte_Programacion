@@ -3,7 +3,6 @@ import numpy as np
 from matematicas.sistemas_lineales import my_gauss
 
 def my_interp_linear(xp, x, y):
-    """Interpolación lineal a trozos (satura en los extremos, como np.interp)."""
     xp = np.asarray(xp, float)
     i = np.clip(np.searchsorted(x, xp) - 1, 0, len(x) - 2)
     w = np.clip((xp - x[i]) / (x[i + 1] - x[i]), 0, 1)
@@ -16,7 +15,6 @@ def _escala(xn, xp):
 
 
 def my_vandermonde_interp(xn, yn, xp):
-    """Polinomio interpolador resolviendo V c = y (nodos escalados a [0,1])."""
     xs, ps = _escala(np.asarray(xn, float), xp)
     n = len(xs)
     c = my_gauss(xs[:, None] ** np.arange(n), np.asarray(yn, float))
@@ -24,7 +22,6 @@ def my_vandermonde_interp(xn, yn, xp):
 
 
 def my_lagrange_interp(xn, yn, xp):
-    """Polinomio de Lagrange totalmente vectorizado (broadcasting)."""
     xs, ps = _escala(np.asarray(xn, float), np.atleast_1d(xp))
     n, m = len(xs), len(ps)
     mask = np.eye(n, dtype=bool)

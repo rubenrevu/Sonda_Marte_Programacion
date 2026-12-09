@@ -1,6 +1,4 @@
-##integracion numerica
 import numpy as np
-#Por trapecios
 
 def my_trapecio (f,a,b): #De datos requiere una funcion, un inicio y un final (es uno definido)
     n = round((b-a)/1e-3) 

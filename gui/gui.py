@@ -16,10 +16,10 @@ def iniciar_gui(datos):
     ax.bar_label(
         barras, fmt="%.1f kg", padding=4, fontweight="bold", fontsize=10
     )  # Etiquetas barras
-    ax.set_title("1. Balance de masas de propelente")
     ax.set_ylabel("Masa [kg]")
     ax.set_ylim(0, max(masas) * 1.2)  # Un poco de margen
     ax.grid(True, axis="y", alpha=0.3)
+
 
   def graficar_2(ax):  # Calibración del sensor de presión dinámica
     V_sensor = datos["V_sensor"]
@@ -41,11 +41,11 @@ def iniciar_gui(datos):
         label=f"$P(V) = {pendiente:.2f}V + {ordenada:.2f}$",
     )
 
-    ax.set_title("2. Calibración del sensor de presión dinámica")
     ax.set_xlabel("Voltaje [V]")
     ax.set_ylabel("Presión [kPa]")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper left")
+
 
   def graficar_3(ax):  # Reconstrucción de la trayectoria
     t_vuelo = datos["t_vuelo"]
@@ -53,11 +53,11 @@ def iniciar_gui(datos):
 
     ax.plot(t_vuelo, altura, color="steelblue", linewidth=2, label="Altitud $h(t)$")
 
-    ax.set_title("3. Reconstrucción de la trayectoria")
     ax.set_xlabel("Tiempo [s]")
     ax.set_ylabel("Altitud [m]")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper left")
+
 
   def graficar_4(ax):  # Estimación de densidad atmosférica
     res = datos["densidad"]
@@ -75,12 +75,11 @@ def iniciar_gui(datos):
           linewidth=1.5,
           label=f"Fin tabla ($h > 30$ km): $t = {t_sal:.1f}$ s",
       )
-
-    ax.set_title("4. Estimación de densidad atmosférica")
     ax.set_xlabel("Tiempo [s]")
     ax.set_ylabel("Densidad [kg/m$^3$]")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper right")
+
 
   def graficar_5(ax):  # Aceleración estructural
     res = datos["aceleracion"]
@@ -107,7 +106,6 @@ def iniciar_gui(datos):
         label=f"Máx: {a[i_max]:.2f} m/s$^2$ ({a[i_max] / g0:.2f} g)",
     )
 
-    ax.set_title("5. Aceleración estructural")
     ax.set_xlabel("Tiempo [s]")
     ax.set_ylabel("Aceleración [m/s$^2$]")
     ax.grid(True, alpha=0.3)
@@ -142,29 +140,20 @@ def iniciar_gui(datos):
         arrowprops=dict(arrowstyle="->", color="red"),
     )
 
-    ax.set_title("6. Instante crítico del vuelo ")
     ax.set_xlabel("Tiempo [s]")
     ax.set_ylabel("Velocidad [m/s]")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper left")
 
-  FUNCIONES = [
-      graficar_1,
-      graficar_2,
-      graficar_3,
-      graficar_4,
-      graficar_5,
-      graficar_6,
+  OPCIONES = [
+      ("1. Balance de masas \n de propelente", "1. Balance de masas de propelente", graficar_1),
+      ("2. Calibracion del sensor \n de presion dinamica", "2. Calibración del sensor de presión dinámica", graficar_2),
+      ("3. Reconstruccion de \n la trayectoria", "3. Reconstrucción de la trayectoria", graficar_3),
+      ("4. Estimacion de la \n densidad atmosferica", "4. Estimación de densidad atmosférica", graficar_4),
+      ("5. Calculo de  \n aceleracion estructural", "5. Aceleración estructural", graficar_5),
+      ("6. Instante critico \n del vuelo", "6. Instante crítico del vuelo", graficar_6),
   ]
-
-  ETIQUETAS = [
-      "1. Balance de masas \n de propelente",
-      "2. Calibracion del sensor \n de presion dinamica",
-      "3. Reconstruccion de \n la trayectoria",
-      "4. Estimacion de la \n densidad atmosferica",
-      "5. Calculo de  \n aceleracion estructural",
-      "6. Instante critico \n del vuelo",
-  ]
+  ETIQUETAS = [etiqueta for etiqueta, _, _ in OPCIONES]
 
   fig = plt.figure(figsize=(14, 8))
 
@@ -178,14 +167,13 @@ def iniciar_gui(datos):
       ax_slider, "v_objetivo [m/s]", 300, 1000, valinit=340, valstep=1
   )
 
-  ax_slider.set_visible(False)
-
   def actualizar(_=None):
     # Limpia el eje y llama a la funcion del boton elegido
 
     indice = ETIQUETAS.index(radio.value_selected)
 
     ax_grafica.clear()
+    ax_grafica.set_title(OPCIONES[indice][1])
 
     if indice == 5:  # caso epsecial para el slider
       ax_slider.set_visible(True)
@@ -193,11 +181,11 @@ def iniciar_gui(datos):
 
     else:
       ax_slider.set_visible(False)
-      FUNCIONES[indice](ax_grafica)
+      OPCIONES[indice][2](ax_grafica)
 
     fig.canvas.draw_idle()
 
   radio.on_clicked(actualizar)
   slider.on_changed(actualizar)
-  actualizar([ETIQUETAS[0]])  # Para arreglar lo de que no sale a la primera
+  actualizar()  # Para arreglar lo de que no sale a la primera
   plt.show()

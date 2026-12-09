@@ -1,4 +1,10 @@
-from matematicas.derivacion1d import  aceleracion_analitica, buscar_maximo, calcular_aceleracion, calcular_error
+import numpy as np
+from matematicas.derivacion1d import buscar_maximo, calcular_aceleracion, calcular_error
+
+def aceleracion_analitica(t):
+    k = 0.05
+    e = np.exp(-k * (t - 60))
+    return 2500 * k * e / (1 + e) ** 2
 
 def calcular_aceleracion_estructural(t, v):
     a = calcular_aceleracion(t, v)

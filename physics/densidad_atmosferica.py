@@ -1,16 +1,10 @@
 import numpy as np
-
 from matematicas.Interpolación1D import my_interp_linear, np_interp
-from physics.datos import (
-    altitudes_tab,
-    densidades_tab,
-    t_vuelo,
-)
+from physics.datos import altitudes_tab, densidades_tab, t_vuelo
 from physics.trayectoria import v_vuelo
 
 
 def calcular_densidad_atmosferica(h):
-    """Apartado 4: Densidad ρ(t) interpolando la tabla en la altitud h(t)."""
     t = t_vuelo
     v = v_vuelo(t) if callable(v_vuelo) else v_vuelo
 
@@ -34,8 +28,3 @@ def calcular_densidad_atmosferica(h):
         "q_max": q[iq],
         "h_q": h[iq],
     }
-
-
-def apartado_4(h):
-    """Compatibilidad con el nombre utilizado anteriormente."""
-    return calcular_densidad_atmosferica(h)

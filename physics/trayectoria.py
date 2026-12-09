@@ -4,5 +4,5 @@ from matematicas.integracion import my_trapecio, my_simpson
 
 def calcular_altura (t):
     integrar = np.vectorize(lambda b: my_simpson(v_vuelo, 0, b)) #Porque simpson no coge arrays, separamos y evaluamos en t
-    altura = np.asarray(integrar(t)).ravel() #Nos hace una array con las alturas y ponemos como array de 1D porque no uban las graficas
+    altura = np.asarray(integrar(t)).ravel() #Nos hace una array con las alturas y ponemos como array de 1D porque no iban las graficas
     return altura
