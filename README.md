@@ -1,6 +1,4 @@
-# Sonda_Marte_Programacion Grupo 6
-
-6. Análisis telemétrico y aerodinámico del lanzamiento de una sonda a Marte
+# Grupo 6:  Análisis telemétrico y aerodinámico del lanzamiento de una sonda a Marte
 
    Rubén Revuelta Mantecón
    
