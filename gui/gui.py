@@ -19,6 +19,19 @@ def iniciar_gui(datos):
     ax.set_ylabel("Masa [kg]")
     ax.set_ylim(0, max(masas) * 1.2)  # Un poco de margen
     ax.grid(True, axis="y", alpha=0.3)
+        texto = (
+        f"• Masa total: {sum(masas):.1f} kg ($m_1 + m_2 - m_3 = {masas[0] + masas[1] - masas[2]:.1f}$ kg)\n"
+        f"• Interpretación: El reparto concentra mayor masa en los tanques\n"
+        f"principales ($m_1, m_2$) para mantener el centro de gravedad adelantado."
+    )
+    ax.text(
+        0.98, 0.95, texto,
+        transform=ax.transAxes,
+        fontsize=8.5,
+        verticalalignment="top",
+        horizontalalignment="right",
+        bbox=dict(boxstyle="round", facecolor="#f0f4f8", edgecolor="steelblue", alpha=0.92),
+    )
 
 
   def graficar_2(ax):  # Calibración del sensor de presión dinámica
@@ -45,6 +58,18 @@ def iniciar_gui(datos):
     ax.set_ylabel("Presión [kPa]")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper left")
+    texto = (
+        f"• Recta: P(V) = {pendiente:.2f}V + {ordenada:.2f}\n"
+        f"• Sensibilidad: {pendiente:.2f} kPa/V | Sesgo: {ordenada:.2f} kPa\n"
+        f"• Relación lineal precisa entre voltaje y presión dinámica."
+    )
+    ax.text(
+        0.97, 0.06, texto,
+        transform=ax.transAxes,
+        fontsize=9,
+        va="bottom", ha="right",
+        bbox=dict(boxstyle="round", facecolor="white", edgecolor="crimson", alpha=0.9)
+    )
 
 
   def graficar_3(ax):  # Reconstrucción de la trayectoria
@@ -57,6 +82,20 @@ def iniciar_gui(datos):
     ax.set_ylabel("Altitud [m]")
     ax.grid(True, alpha=0.3)
     ax.legend(loc="upper left")
+    texto = (
+        f"• Altitud final (t = {t_vuelo[-1]:.0f} s): {altura[-1]:.1f} m ({altura[-1]/1000:.2f} km)\n"
+        f"• Altitud media del ascenso: {np.mean(altura)/1000:.2f} km\n"
+        f"• Interpretación: El desplazamiento acumulado crece de forma\n"
+        f"acelerada tras el encendido, superando la atmósfera densa."
+    )
+    ax.text(
+        0.97, 0.06, texto,
+        transform=ax.transAxes,
+        fontsize=8.5,
+        verticalalignment="bottom",
+        horizontalalignment="right",
+        bbox=dict(boxstyle="round", facecolor="#f0f4f8", edgecolor="steelblue", alpha=0.92),
+    )
 
 
   def graficar_4(ax):  # Estimación de densidad atmosférica
