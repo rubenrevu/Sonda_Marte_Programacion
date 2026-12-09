@@ -12,5 +12,7 @@ densidades_tab = np . array ([1.225 , 0.736 , 0.413 , 0.194 , 0.088 , 0.040 , 0.
 t_vuelo = np . linspace (0 , 120 , 121)
 
 # Perfil de velocidad simulado [m/s] ( modelo logistico )
-v_vuelo = 2500 * (1 / (1 + np . exp ( -0.05 * ( t_vuelo - 60) ) ) ) - 118
+
+def v_vuelo(t):
+    return 2500 * (1 / (1 + np.exp ( -0.05 * ( t - 60) ) ) ) - 118
 

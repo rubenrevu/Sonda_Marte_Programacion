@@ -1,3 +1,5 @@
+import numpy as np
+
 def calcular_aceleracion(t, v):
     a = np.empty_like (v, dtype=float)
     a[1:-1] = (v[2:] - v[:-2]) / (t[2:] - t[:-2])   # centrales
@@ -8,7 +10,7 @@ def calcular_aceleracion(t, v):
 
 def aceleracion_analitica(t):
     k = 0.05
-    e = np.exp (-k * ((t-60))
+    e = np.exp(-k * (t - 60))
     return 2500 * k * e / (1 + e) ** 2
 
 

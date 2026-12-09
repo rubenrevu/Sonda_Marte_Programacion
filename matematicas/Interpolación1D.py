@@ -1,4 +1,6 @@
 from scipy.interpolate import lagrange
+import numpy as np
+from matematicas.sistemas_lineales import my_gauss
 
 def my_interp_linear(xp, x, y):
     """Interpolación lineal a trozos (satura en los extremos, como np.interp)."""
