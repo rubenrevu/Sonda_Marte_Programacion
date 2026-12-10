@@ -1,12 +1,11 @@
+import sys, os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from matematicas.ajustes_minimos_cuadrados import ajuste_minimos_cuadrados
 from matematicas.derivacion1d import derivar, calcular_error, buscar_maximo
 from matematicas.integracion import my_trapecio, my_simpson
 from matematicas.Interpolación1D import my_interp_linear, my_vandermonde_interp, my_lagrange_interp, np_interp, scipy_lagrange
 from matematicas.sistemas_lineales import my_gauss, my_jacobi, my_gauss_seidel, np_solve, funcion_lu
 from matematicas.zeros import my_newton, my_derivative
-import sys
-import os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import numpy as np
 from physics.datos import V_sensor, P_sensor, altitudes_tab, densidades_tab, t_vuelo, v_vuelo
 from physics.aceleracion_estructural import aceleracion_analitica
