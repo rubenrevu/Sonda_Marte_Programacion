@@ -103,6 +103,8 @@ def iniciar_gui(datos):
     t = res["t"]
     rho = res["rho"]
     t_sal = res["t_sal"]
+    t_q = res["t_q"]
+    q_max = res["q_max"]
 
     ax.plot(t, rho, color="steelblue", linewidth=2, label=r"Densidad $\rho(t)$")
 
