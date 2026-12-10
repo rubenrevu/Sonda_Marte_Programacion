@@ -4,6 +4,8 @@ from matematicas.integracion import my_trapecio, my_simpson
 from matematicas.Interpolación1D import my_interp_linear, my_vandermonde_interp, my_lagrange_interp, np_interp, scipy_lagrange,
 from matematicas.sistemas_lineales import my_gauss, my_jacobi, my_gauss_seidel, np_solve, funcion_lu,
 from matematicas.zeros import my_newton, my_derivative
+import sys
+import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import numpy as np
 
@@ -34,3 +36,22 @@ if np.allclose(my_gauss_seidel(A_dd, b_dd)[0], np_solve(A_dd, b_dd)):
 else:
     print("my_gauss_seidel vs np_solve: NO verifica")
 
+# 2. INTERPOLACIÓN 1D 
+h_prueba = np.array([2500., 7500., 12500., 22500.])
+if np.allclose(my_interp_linear(h_prueba, altitudes_tab, densidades_tab),
+               np_interp(h_prueba, altitudes_tab, densidades_tab)):
+    print("my_interp_linear vs np_interp: verifica")
+else:
+    print("my_interp_linear vs np_interp: NO verifica")
+
+if np.allclose(my_vandermonde_interp(altitudes_tab, densidades_tab, h_prueba),
+               scipy_lagrange(altitudes_tab, densidades_tab, h_prueba)):
+    print("my_vandermonde_interp vs scipy_lagrange: verifica")
+else:
+    print("my_vandermonde_interp vs scipy_lagrange: NO verifica")
+
+if np.allclose(my_lagrange_interp(altitudes_tab, densidades_tab, h_prueba),
+               scipy_lagrange(altitudes_tab, densidades_tab, h_prueba)):
+    print("my_lagrange_interp vs scipy_lagrange: verifica")
+else:
+    print("my_lagrange_interp vs scipy_lagrange: NO verifica")
