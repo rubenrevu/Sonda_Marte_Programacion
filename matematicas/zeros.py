@@ -8,5 +8,5 @@ def my_newton (f, x0): #Funcion, semilla
         n_iteraciones+= 1
     return x
 def my_derivative (f, x): #Funcion, punto
-    h = 1e-3
+    h = 1e-5
     return ((f(x+h)- f(x-h))/(2*h))
