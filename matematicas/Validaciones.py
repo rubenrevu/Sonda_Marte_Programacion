@@ -57,3 +57,57 @@ if np.allclose(my_lagrange_interp(altitudes_tab, densidades_tab, h_prueba),
     print("my_lagrange_interp vs scipy_lagrange: verifica")
 else:
     print("my_lagrange_interp vs scipy_lagrange: NO verifica")
+
+# 3. INTEGRACIÓN
+t_fin = 60.0
+ref_altura, _ = quad(v_vuelo, 0, t_fin)
+if np.isclose(my_trapecio(v_vuelo, 0, t_fin), ref_altura, atol=1e-2):
+    print("my_trapecio vs quad: verifica")
+else:
+    print("my_trapecio vs quad: NO verifica")
+
+if np.isclose(my_simpson(v_vuelo, 0, t_fin), ref_altura, atol=1e-6):
+    print("my_simpson vs quad: verifica")
+else:
+    print("my_simpson vs quad: NO verifica")
+    
+# 4. DERIVACIÓN 1D 
+v_datos = v_vuelo(t_vuelo)
+a_num = derivar(v_datos, t_vuelo)
+a_np = np.gradient(v_datos, t_vuelo)
+a_ex = aceleracion_analitica(t_vuelo)
+
+if np.allclose(a_num, a_np, atol=1e-12):
+    print("derivar vs np.gradient: verifica")
+else:
+    print("derivar vs np.gradient: NO verifica")
+
+if np.allclose(calcular_error(a_num, a_ex), np.abs(a_num - a_ex)):
+    print("calcular_error: verifica")
+else:
+    print("calcular_error: NO verifica")
+
+if np.allclose(buscar_maximo(t_vuelo, a_num)[1:], buscar_maximo(t_vuelo, a_ex)[1:], atol=1e-2):
+    print("buscar_maximo: verifica")
+else:
+    print("buscar_maximo: NO verifica")
+
+# 5. zeros
+f_crit = lambda t: v_vuelo(t) - 340.0
+
+if np.isclose(my_derivative(f_crit, 30.0), aceleracion_analitica(30.0), atol=1e-6):
+    print("my_derivative vs aceleracion_analitica: verifica")
+else:
+    print("my_derivative vs aceleracion_analitica: NO verifica")
+
+t_scipy = root_scalar(f_crit, x0=30.0, fprime=aceleracion_analitica, method="newton").root
+if np.isclose(my_newton(f_crit, 30.0), t_scipy):
+    print("my_newton vs root_scalar: verifica")
+else:
+    print("my_newton vs root_scalar: NO verifica")
+
+# 6. MÍNIMOS CUADRADOS 
+if np.allclose(ajuste_minimos_cuadrados(V_sensor, P_sensor), np.polyfit(V_sensor, P_sensor, 1)):
+    print("ajuste_minimos_cuadrados vs np.polyfit: verifica")
+else:
+    print("ajuste_minimos_cuadrados vs np.polyfit: NO verifica")
