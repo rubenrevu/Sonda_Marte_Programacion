@@ -114,25 +114,41 @@ def iniciar_gui(datos):
           linewidth=1.5,
           label=f"Fin tabla ($h > 30$ km): $t = {t_sal:.1f}$ s",
       )
-    ax.set_xlabel("Tiempo [s]")
-    ax.set_ylabel("Densidad [kg/m$^3$]")
-    ax.grid(True, alpha=0.3)
-    ax.legend(loc="upper right")
-    texto = (
-        f"• Densidad inicial: {rho[0]:.3f} kg/m$^3$\n"
-        f"• Densidad final: {rho[-1]:.4f} kg/m$^3$\n"
-        f"• Interpretación: al ascender, la atmósfera se vuelve\n"
-        f"más tenue y disminuye la resistencia aerodinámica."
-    )
-    ax.text(
-        0.97, 0.06, texto,
-        transform=ax.transAxes,
-        fontsize=8.5,
-        verticalalignment="bottom",
-        horizontalalignment="right",
-        bbox=dict(boxstyle="round", facecolor="white", edgecolor="steelblue", alpha=0.92),
-    )
+      
+      idx_q = np.argmin(np.abs(t - t_q))
+      ax.scatter(
+          [t_q],
+          [rho[idx_q]],
+          color="darkorange",
+          edgecolor="black",
+          zorder=5,
+          s=65,
+          label=f"Max-Q ($t = {t_q:.1f}$ s)",
+      )
 
+      ax.set_title("Apartado 4: Estimación de Densidad Atmosférica (Interpolación 1D)")
+      ax.set_xlabel("Tiempo [s]")
+      ax.set_ylabel("Densidad [kg/m$^3$]")
+      ax.grid(True, alpha=0.3)
+      ax.legend(loc="upper right")
+      info_sal = f"{t_sal:.1f} s" if t_sal is not None else "N/A"
+      texto = (
+          f"• $\\rho_0$: {rho[0]:.3f} kg/m³ | Fin tabla: $t = {info_sal}$\n"
+          f"• Max-Q: {q_max / 1000:.2f} kPa ($t = {t_q:.1f}$ s)\n"
+          f"Interpretación: La densidad cae exponencialmente; el pico\n"
+          f"aerodinámico ocurre en la baja atmósfera."
+      )
+      ax.text(
+          0.97,
+          0.06,
+          texto,
+          transform=ax.transAxes,
+          fontsize=8.5,
+          verticalalignment="bottom",
+          horizontalalignment="right",
+          bbox=dict(boxstyle="round", facecolor="#f0f4f8", edgecolor="steelblue", alpha=0.92,),
+      )
+   
 
   def graficar_5(ax):  # Aceleración estructural
     res = datos["aceleracion"]
