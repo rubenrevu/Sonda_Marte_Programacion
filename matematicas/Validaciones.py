@@ -7,6 +7,8 @@ from matematicas.Interpolación1D import my_interp_linear, my_vandermonde_interp
 from matematicas.sistemas_lineales import my_gauss, my_jacobi, my_gauss_seidel, np_solve, funcion_lu
 from matematicas.zeros import my_newton, my_derivative
 import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import root_scalar
 from physics.datos import V_sensor, P_sensor, altitudes_tab, densidades_tab, t_vuelo, v_vuelo
 from physics.aceleracion_estructural import aceleracion_analitica
 from physics.trayectoria import calcular_altura
