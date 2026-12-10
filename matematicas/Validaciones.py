@@ -4,29 +4,33 @@ from matematicas.integracion import my_trapecio, my_simpson
 from matematicas.Interpolación1D import my_interp_linear, my_vandermonde_interp, my_lagrange_interp, np_interp, scipy_lagrange,
 from matematicas.sistemas_lineales import my_gauss, my_jacobi, my_gauss_seidel, np_solve, funcion_lu,
 from matematicas.zeros import my_newton, my_derivative
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+import numpy as np
 
-# 1. SISTEMAS LINEALES
-print("--- 1. SISTEMAS LINEALES ---")
-A = np.array([[10., -1., 2., 0.], [-1., 11., -1., 3.], [2., -1., 10., -1.], [0., 3., -1., 8.]])
-b = np.array([6., 25., -11., 15.])
+# 1. SISTEMAS LINEALES 
+A_masas = np.array([[1, 1, 1], [1, 1, -1], [1, -2, 0]], float)
+b_masas = np.array([50000, 15000, 0], float)
 
-if np.allclose(my_gauss(A, b), np_solve(A, b)):
-    print("my_gauss: verifica")
+if np.allclose(my_gauss(A_masas, b_masas), np_solve(A_masas, b_masas)):
+    print("my_gauss vs np_solve: verifica")
 else:
-    print("my_gauss: NO verifica")
+    print("my_gauss vs np_solve: NO verifica")
 
-if np.allclose(funcion_lu(A, b), np_solve(A, b)):
-    print("funcion_lu: verifica")
+if np.allclose(funcion_lu(A_masas, b_masas), np_solve(A_masas, b_masas)):
+    print("funcion_lu vs np_solve: verifica")
 else:
-    print("funcion_lu: NO verifica")
+    print("funcion_lu vs np_solve: NO verifica")
 
-if np.allclose(my_jacobi(A, b)[0], np_solve(A, b)):
-    print("my_jacobi: verifica")
-else:
-    print("my_jacobi: NO verifica")
+A_dd = np.array([[10., -1., 2.], [-1., 11., -1.], [2., -1., 10.]]) #Otras matrices para no tener el 0 en la diagonal o que no converja.
+b_dd = np.array([6., 25., -11.])
 
-if np.allclose(my_gauss_seidel(A, b)[0], np_solve(A, b)):
-    print("my_gauss_seidel: verifica")
+if np.allclose(my_jacobi(A_dd, b_dd)[0], np_solve(A_dd, b_dd)):
+    print("my_jacobi vs np_solve: verifica")
 else:
-    print("my_gauss_seidel: NO verifica")
+    print("my_jacobi vs np_solve: NO verifica")
+
+if np.allclose(my_gauss_seidel(A_dd, b_dd)[0], np_solve(A_dd, b_dd)):
+    print("my_gauss_seidel vs np_solve: verifica")
+else:
+    print("my_gauss_seidel vs np_solve: NO verifica")
 
