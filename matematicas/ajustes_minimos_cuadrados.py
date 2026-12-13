@@ -8,7 +8,7 @@ def ajuste_minimos_cuadrados(x: np.ndarray, y: np.ndarray) -> tuple[float, float
     if n < 2:
         raise ValueError("Hacen falta al menos 2 puntos para 1 recta")
     if y.size != n:
-        raise ValueError("Debe haber un mismo nmuero de valores de x e y")
+        raise ValueError("Debe haber un mismo numero de valores de x e y")
 
     suma_x = np.sum(x)
     suma_y = np.sum(y)
