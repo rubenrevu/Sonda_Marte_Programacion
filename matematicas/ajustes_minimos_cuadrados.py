@@ -17,7 +17,7 @@ def ajuste_minimos_cuadrados(x: np.ndarray, y: np.ndarray) -> tuple[float, float
 
     denominador = n * suma_x2 - suma_x ** 2
     if np.isclose(denominador, 0.0):
-        raise ValueError("No se puede ajustar una recta")
+        raise ValueError("No podemos ajustar, la pendiente quedaria infinita (vertical)")
 
     m = (n * suma_xy - suma_x * suma_y) / denominador #Pendiente
     b = (suma_y - m * suma_x) / n #Ordneada

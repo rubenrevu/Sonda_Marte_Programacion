@@ -2,14 +2,14 @@ from scipy.interpolate import lagrange
 import numpy as np
 from matematicas.sistemas_lineales import my_gauss
 
-def my_interp_linear(xp, x, y):
-    xp = np.asarray(xp, float)
-    i = np.clip(np.searchsorted(x, xp) - 1, 0, len(x) - 2)
-    w = np.clip((xp - x[i]) / (x[i + 1] - x[i]), 0, 1)
-    return y[i] * (1 - w) + y[i + 1] * w
+def my_interp_linear(xp, x, y): #Puntos a interpolar, puntos x, puntos y
+    xp = np.asarray(xp, float) 
+    i = np.clip(np.searchsorted(x, xp) - 1, 0, len(x) - 2) #Indice x a la izq de xp
+    w = np.clip((xp - x[i]) / (x[i + 1] - x[i]), 0, 1) #Distancia de xp a los puntos de x (como % que lleva recorrido)
+    return y[i] * (1 - w) + y[i + 1] * w #Altura con ese porcentaje recorrido y diferencia de alturas
 
 
-def _escala(xn, xp):
+def _escala(xn, xp): #Meter todos los valores entre 0 y 1 
     a, b = xn[0], xn[-1]
     return (xn - a) / (b - a), (np.asarray(xp, float) - a) / (b - a)
 
